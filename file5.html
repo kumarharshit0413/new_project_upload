@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <p>User Manager(Mini CRUD)</p>
+    <input type="text" id="userName" placeholder="Enter Name">
+    <button id="addUser">Add User</button>
+    <table id="userTable" style="border-collapse: collapse; width: 100%;">
+        <thead>
+            <tr>
+                <th style="border: 1px solid black; padding: 8px;">ID</th>
+                <th style="border: 1px solid black; padding: 8px;">Name</th>
+                <th style="border: 1px solid black; padding: 8px;">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        </tbody>
+    </table>
+    <script>
+        document.getElementById('addUser').addEventListener('click', function() {
+            let userName = document.getElementById('userName').value;
+            if (userName) {
+                let table = document.getElementById('userTable').getElementsByTagName('tbody')[0];
+                let newRow = table.insertRow();
+                let idCell = newRow.insertCell(0);
+                let nameCell = newRow.insertCell(1);
+                let actionsCell = newRow.insertCell(2);
+                idCell.style.border = "1px solid black";
+                idCell.style.padding = "8px";
+                nameCell.style.border = "1px solid black";
+                nameCell.style.padding = "8px";
+                actionsCell.style.border = "1px solid black";
+                actionsCell.style.padding = "8px";
+                idCell.textContent = table.rows.length;
+                nameCell.textContent = userName;
+                actionsCell.innerHTML = '<button onclick="editUser(this)">Edit</button> <button onclick="deleteUser(this)">Delete</button>';
+                document.getElementById('userName').value = '';
+            }
+        });
+
+        function editUser(button) {
+            let row = button.parentNode.parentNode;
+            let name = row.cells[1].textContent;
+            let newName = prompt('Edit Name:', name);
+            if (newName) {
+                row.cells[1].textContent = newName;
+            }
+        }
+
+        function deleteUser(button) {
+            let row = button.parentNode.parentNode;
+            row.parentNode.removeChild(row);
+            // Update IDs after deletion
+            let table = document.getElementById('userTable').getElementsByTagName('tbody')[0];
+            for (let i = 0; i < table.rows.length; i++) {
+                table.rows[i].cells[0].textContent = i + 1;
+            }
+        }
+    </script>
+</body>
+</html>
